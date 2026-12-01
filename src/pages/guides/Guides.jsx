@@ -17,12 +17,49 @@ const Guides = () => {
   const [error, setError] = useState(null);
   const [selectedGuide, setSelectedGuide] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [editingGuide, setEditingGuide] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
+  const [actionError, setActionError] = useState("");
   const [submitStatus, setSubmitStatus] = useState("");
   const handleGuideAdded = (newGuide) => {
     setGuides((prev) => [...prev, newGuide]);
     setSelectedCategory(null);
     setSubmitStatus("Guide added successfully!");
     setIsFormOpen(false);
+  };
+
+  const handleGuideUpdated = (updatedGuide) => {
+    setGuides((prev) =>
+      prev.map((guide) =>
+        guide._id === updatedGuide._id ? updatedGuide : guide
+      )
+    );
+    setSelectedCategory(null);
+    setSubmitStatus("Guide edited successfully!");
+    setIsFormOpen(false);
+    setEditingGuide(null);
+  };
+
+  const handleDelete = async (guide) => {
+    if (!window.confirm(`Delete "${guide.title}"?`)) return;
+    setDeletingId(guide._id);
+    setSubmitStatus("");
+    setActionError("");
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/guides/${guide._id}`, {
+        method: "DELETE",
+      });
+      const data = await response.json();
+      if (response.status !== 200)
+        throw new Error(data.message || "Failed to delete guide");
+      setGuides((prev) => prev.filter((item) => item._id !== guide._id));
+      setSelectedCategory(null);
+      setSubmitStatus("Guide deleted successfully!");
+    } catch (err) {
+      setActionError(err.message);
+    } finally {
+      setDeletingId(null);
+    }
   };
 
   const categoryOptions = [
@@ -83,6 +120,12 @@ const Guides = () => {
             selectedCategory={selectedCategory}
             onCategoryChange={setSelectedCategory}
           />
+          {submitStatus && (
+            <p className="guide-status" role="status">
+              {submitStatus}
+            </p>
+          )}
+          {actionError && <p role="alert">{actionError}</p>}
           {loading && <p>Loading guides...</p>}
           {error && <p role="alert">Error: {error}</p>}
           {!loading &&
@@ -97,13 +140,25 @@ const Guides = () => {
                 read_time={guide.read_time}
                 color={guide.color}
                 onClick={() => setSelectedGuide(guide)}
+                onEdit={() => {
+                  setEditingGuide(guide);
+                  setSubmitStatus("");
+                  setActionError("");
+                  setIsFormOpen(true);
+                }}
+                onDelete={() => handleDelete(guide)}
+                deleting={deletingId !== null}
               />
             ))}
           <button
             id="add-guide-btn"
             className="btn"
             type="button"
-            onClick={() => setIsFormOpen(true)}
+            onClick={() => {
+              setEditingGuide(null);
+              setSubmitStatus("");
+              setIsFormOpen(true);
+            }}
           >
             + Add Guide
           </button>
@@ -130,6 +185,8 @@ const Guides = () => {
         <GuideForm
           onClose={() => setIsFormOpen(false)}
           onGuideAdded={handleGuideAdded}
+          guide={editingGuide}
+          onGuideUpdated={handleGuideUpdated}
         />
       )}
     </div>

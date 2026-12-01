@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { API_BASE_URL } from "../../config";
 import "./GuideModal.css";
 
-const GuideModal = ({ guide, onClose }) => {
+const GuideModal = ({ guide, onClose, onEdit }) => {
   useEffect(() => {
     const handleEscape = (e) => {
       if (e.key === "Escape") onClose();

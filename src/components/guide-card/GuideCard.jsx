@@ -8,6 +8,9 @@ const GuideCard = ({
   read_time,
   color,
   onClick,
+  onEdit,
+  onDelete,
+  deleting,
 }) => {
   return (
     <article className={`guide-card ${color || ""}`} onClick={onClick}>
@@ -19,6 +22,16 @@ const GuideCard = ({
       <p>{description}</p>
 
       {read_time && <p>{read_time}</p>}
+      {onEdit && onDelete && (
+        <div className="guide-actions" onClick={(e) => e.stopPropagation()}>
+          <button type="button" onClick={onEdit} disabled={deleting}>
+            Edit
+          </button>
+          <button type="button" onClick={onDelete} disabled={deleting}>
+            Delete
+          </button>
+        </div>
+      )}
     </article>
   );
 };
