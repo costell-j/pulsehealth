@@ -131,6 +131,14 @@
   line-height: 1.8;
 }
 
+.guide-picture-preview {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+
 @media (min-width: 1000px) {
   .guide-form-modal {
     max-width: 750px;

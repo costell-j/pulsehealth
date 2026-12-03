@@ -1,4 +1,5 @@
 import "./GuideCard.css";
+import { API_BASE_URL } from "../../config";
 
 const GuideCard = ({
   title,
@@ -14,7 +15,17 @@ const GuideCard = ({
 }) => {
   return (
     <article className={`guide-card ${color || ""}`} onClick={onClick}>
-      {image && <img src={image} alt="" className="logo-img" />}
+      {image && (
+        <img
+          src={image}
+          alt=""
+          className="guide-card-picture"
+          onError={(e) => {
+            e.currentTarget.onerror = null;
+            e.currentTarget.src = `${API_BASE_URL}/images/icon-guides.png`;
+          }}
+        />
+      )}
 
       {category && <h3 className="mini-head">{category}</h3>}
 

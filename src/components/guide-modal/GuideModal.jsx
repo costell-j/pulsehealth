@@ -38,6 +38,15 @@ const GuideModal = ({ guide, onClose, onEdit }) => {
         </header>
 
         <div className="guide-modal-content">
+          <img
+            className="guide-detail-picture"
+            src={`${API_BASE_URL}${guide.img_name}`}
+            alt={guide.title}
+            onError={(e) => {
+              e.currentTarget.onerror = null;
+              e.currentTarget.src = `${API_BASE_URL}/images/icon-guides.png`;
+            }}
+          />
           <p className="guide-modal-text">{guide.text}</p>
         </div>
       </article>

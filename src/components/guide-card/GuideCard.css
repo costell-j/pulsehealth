@@ -30,6 +30,7 @@
   gap: 12px;
   margin-top: 20px;
 }
+
 .guide-actions button {
   padding: 10px 20px;
   border: 1px solid var(--borders);
@@ -39,14 +40,24 @@
   font: inherit;
   cursor: pointer;
 }
+
 .guide-actions button:hover {
   background: var(--heromint);
 }
+
 .guide-actions button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
 }
+
 .guide-status {
   color: var(--darkblue);
   grid-column: 1 / -1;
+}
+
+.guide-card-picture {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
 }

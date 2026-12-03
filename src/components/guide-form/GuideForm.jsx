@@ -4,6 +4,7 @@ import { API_BASE_URL } from "../../config";
 
 const GuideForm = ({ onClose, onGuideAdded, guide, onGuideUpdated }) => {
   const [formError, setFormError] = useState("");
+  const [picture, setPicture] = useState(null);
   const [submitting, setSubmitting] = useState(false);
 
   const [formData, setFormData] = useState(
@@ -66,17 +67,31 @@ const GuideForm = ({ onClose, onGuideAdded, guide, onGuideUpdated }) => {
       setFormError("Please select a valid guide color.");
       return;
     }
+    if (!guide && !picture) {
+      setFormError("Please upload a picture.");
+      return;
+    }
+    if (
+      picture &&
+      (!["image/jpeg", "image/png", "image/webp"].includes(picture.type) ||
+        picture.size > 5 * 1024 * 1024)
+    ) {
+      setFormError("Choose a JPG, PNG, or WebP picture, 5 MB or smaller.");
+      return;
+    }
     setSubmitting(true);
 
     try {
+      const body = new FormData();
+      Object.entries(formData).forEach(([name, value]) => {
+        if (name !== "img_name") body.append(name, value);
+      });
+      if (picture) body.append("picture", picture);
       const response = await fetch(
         `${API_BASE_URL}/api/guides${guide ? `/${guide._id}` : ""}`,
         {
           method: guide ? "PUT" : "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
+          body,
         }
       );
 
@@ -196,22 +211,32 @@ const GuideForm = ({ onClose, onGuideAdded, guide, onGuideUpdated }) => {
           </div>
 
           <div className="form-field">
-            <label htmlFor="guide-image">Guide Icon</label>
-            <select
+            <label htmlFor="guide-image">Guide Picture</label>
+            <input
               id="guide-image"
-              name="img_name"
-              value={formData.img_name}
-              onChange={handleChange}
-              required
-            >
-              <option value="/images/icon-guides.png">General Health</option>
-              <option value="/images/icon-medications.png">Medications</option>
-              <option value="/images/icon-appointments.png">
-                Appointments
-              </option>
-              <option value="/images/icon-conditions.png">Conditions</option>
-              <option value="/images/icon-providers.png">Providers</option>
-            </select>
+              name="picture"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              required={!guide}
+              onChange={(e) => setPicture(e.target.files[0] || null)}
+            />
+            <p>
+              JPG, PNG, or WebP. Maximum 5 MB.{" "}
+              {guide
+                ? "Leave blank to keep the current picture."
+                : "A picture is required."}
+            </p>
+            {guide && (
+              <img
+                src={`${API_BASE_URL}${guide.img_name}`}
+                alt="Current guide"
+                className="guide-picture-preview"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = `${API_BASE_URL}/images/icon-guides.png`;
+                }}
+              />
+            )}
           </div>
 
           {formError && (
