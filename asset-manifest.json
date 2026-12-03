@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/pulsehealth/static/css/main.594fe709.css",
-    "main.js": "/pulsehealth/static/js/main.1fd7869d.js",
+    "main.css": "/pulsehealth/static/css/main.66f3b62d.css",
+    "main.js": "/pulsehealth/static/js/main.0dc2b9ec.js",
     "static/media/background-prescriptions.png": "/pulsehealth/static/media/background-prescriptions.cf6a4535565427a42e3b.png",
     "static/media/icon-allergies.png": "/pulsehealth/static/media/icon-allergies.e7457de54ecce90fe206.png",
     "static/media/icon-mental-health.png": "/pulsehealth/static/media/icon-mental-health.dd455d8ae9e748c649a1.png",
@@ -24,11 +24,11 @@
     "static/media/icon-conditions.png": "/pulsehealth/static/media/icon-conditions.76fe2ce2369d73f8fba5.png",
     "static/media/icon-3.png": "/pulsehealth/static/media/icon-3.d916e61640d5aed451ac.png",
     "index.html": "/pulsehealth/index.html",
-    "main.594fe709.css.map": "/pulsehealth/static/css/main.594fe709.css.map",
-    "main.1fd7869d.js.map": "/pulsehealth/static/js/main.1fd7869d.js.map"
+    "main.66f3b62d.css.map": "/pulsehealth/static/css/main.66f3b62d.css.map",
+    "main.0dc2b9ec.js.map": "/pulsehealth/static/js/main.0dc2b9ec.js.map"
   },
   "entrypoints": [
-    "static/css/main.594fe709.css",
-    "static/js/main.1fd7869d.js"
+    "static/css/main.66f3b62d.css",
+    "static/js/main.0dc2b9ec.js"
   ]
 }
